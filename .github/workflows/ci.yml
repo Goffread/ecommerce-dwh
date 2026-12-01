@@ -28,10 +28,10 @@ jobs:
           POSTGRES_USER: ci_user
           POSTGRES_PASSWORD: ci_password
           POSTGRES_DB: ci_db
-        ports: "5432:5432"
+        ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready"
-          --health-interval 5s --health-timeout 5s ==health-retries 5
+          --health-interval 5s --health-timeout 5s --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
